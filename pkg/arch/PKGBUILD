@@ -1,0 +1,41 @@
+# Maintainer: Mirilindo <294908613+Mirilindo@users.noreply.github.com>
+
+pkgname=calpop
+pkgver=0.1.1
+pkgrel=1
+pkgdesc='A calendar popup for Wayland bars, anchored with layer-shell'
+arch=('x86_64')
+url='https://github.com/Mirilindo/calpop'
+license=('MIT')
+depends=('gtk4' 'gtk4-layer-shell' 'glib2' 'libgcc' 'glibc')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('a227a08473b4569c5ac399a2ebf1e671ce3b510bea0a289aa41b6fb7c3877c7b')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/calpop -t "$pkgdir/usr/bin/"
+  install -Dm644 calpop.1 -t "$pkgdir/usr/share/man/man1/"
+  install -Dm644 README.md examples/config.toml -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

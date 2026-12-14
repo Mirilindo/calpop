@@ -29,8 +29,23 @@ It is a calendar, nothing more: no agenda, no events, no reminders, no network a
 
 ## Install
 
-Both ways build calpop on your machine. First install Rust and the GTK 4 and gtk4-layer-shell
-development packages:
+### Arch Linux
+
+calpop is not on the AUR yet: AUR registration is closed for now. Its PKGBUILD is in this
+repository instead:
+
+```sh
+git clone https://github.com/Mirilindo/calpop
+cd calpop/pkg/arch
+makepkg -si
+```
+
+It builds the latest release, not the `main` branch, and installs the man page too.
+
+### Other distributions, or with cargo
+
+Both ways below build calpop on your machine. First install Rust and the GTK 4 and
+gtk4-layer-shell development packages:
 
 ```sh
 sudo pacman -S --needed rust gtk4 gtk4-layer-shell           # Arch
@@ -41,7 +56,7 @@ sudo dnf install cargo gtk4-devel gtk4-layer-shell-devel     # Fedora 43+
 If your distribution's Rust is older than 1.93 (Debian 13 ships 1.85), install a current one
 with [rustup](https://rustup.rs) instead.
 
-### From crates.io
+#### From crates.io
 
 ```sh
 cargo install calpop
@@ -50,7 +65,7 @@ cargo install calpop
 This puts `calpop` in `~/.cargo/bin`, which must be in your `PATH`. It does not install the
 man page: for `man calpop`, build from source.
 
-### From source
+#### From source
 
 ```sh
 git clone https://github.com/Mirilindo/calpop

@@ -1,0 +1,17 @@
+pkgbase = calpop
+	pkgdesc = A calendar popup for Wayland bars, anchored with layer-shell
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/Mirilindo/calpop
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = glib2
+	depends = libgcc
+	depends = glibc
+	source = calpop-0.1.1.tar.gz::https://github.com/Mirilindo/calpop/archive/v0.1.1.tar.gz
+	sha256sums = a227a08473b4569c5ac399a2ebf1e671ce3b510bea0a289aa41b6fb7c3877c7b
+
+pkgname = calpop
